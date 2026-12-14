@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Digital Wisuda Akbar • Pondok Pesantren Miftahul Huda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDark: '#0B2820',
+            emeraldDeep: '#123B2F',
+            emeraldSoft: '#1E5645',
+            ivory: '#FAF7F0',
+            ivoryWarm: '#F4EFE4',
+            gold: '#C9A24D',
+            goldLight: '#E5C882',
+            goldDark: '#9E7B2F',
+            ink: '#182420',
+            inkMuted: '#53625C'
+          },
+          fontFamily: {
+            arabic: ['"Amiri"', 'serif'],
+            serifDisplay: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            luxury: '0 20px 50px -12px rgba(11, 40, 32, 0.14)',
+            card: '0 4px 20px -2px rgba(11, 40, 32, 0.06)',
+            goldGlow: '0 0 25px rgba(201, 162, 77, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .islamic-pattern {
+      background-color: #0B2820;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C9A24D' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Cpath d='M40 12L68 40L40 68L12 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .islamic-pattern-light {
+      background-color: #FAF7F0;
+      background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23C9A24D' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M48 0L96 48L48 96L0 48z'/%3E%3Ccircle cx='48' cy='48' r='20'/%3E%3Cpath d='M48 14L82 48L48 82L14 48z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .ornament-border {
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      box-shadow: inset 0 0 0 4px rgba(201, 162, 77, 0.12);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="islamic-pattern-light text-ink font-sans antialiased selection:bg-gold/30 selection:text-emeraldDark">
+
+  <!-- Audio Latar -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=islamic-ramadan-background-126776.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Banner Mode Admin -->
+  <div id="admin-banner" class="hidden bg-amber-500 text-emeraldDark text-xs font-bold py-2 px-4 sticky top-0 z-50 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>MODE ADMIN PANITIA AKTIF — Edit seluruh data undangan langsung dari panel di bawah tanpa menyentuh kode.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openShareModal()" class="bg-emeraldDark text-goldLight px-3 py-1 rounded-lg hover:bg-emeraldDeep">
+          <i class="fa-solid fa-share-nodes mr-1"></i> Generator Link Tamu
+        </button>
+        <button onclick="logoutAdmin()" class="bg-red-700 text-white px-3 py-1 rounded-lg hover:bg-red-800">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover / Sampul Pembuka -->
+  <div id="cover-modal" class="fixed inset-0 z-50 islamic-pattern flex items-center justify-center p-4 transition-opacity duration-700">
+    <div class="max-w-lg w-full ornament-border bg-emeraldDeep/95 backdrop-blur-md rounded-3xl p-8 text-center text-ivory shadow-2xl">
+      <div id="view-cover-logo-box" class="hidden w-20 h-20 rounded-2xl mx-auto mb-3 overflow-hidden border-2 border-gold/60 bg-emeraldDark shadow-goldGlow">
+        <img id="view-cover-logo-img" src="" alt="Logo Acara" class="w-full h-full object-cover">
+      </div>
+      <p id="view-cover-bismillah" class="font-arabic text-2xl sm:text-3xl text-goldLight mb-3">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <p id="view-cover-label" class="text-xs uppercase tracking-[0.22em] text-goldLight/85 mb-2">Undangan Resmi</p>
+      <h1 class="font-serifDisplay text-3xl sm:text-5xl font-bold text-white leading-tight mb-4">
+        <span id="view-cover-title">Wisuda Akbar ke-46</span><br>
+        <span id="view-cover-org" class="text-goldLight">Pondok Pesantren Miftahul Huda</span>
+      </h1>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto my-5"></div>
+      <p id="view-cover-greeting" class="text-sm text-ivory/80 mb-2">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+      <div class="bg-emeraldDark/85 border border-gold/40 rounded-xl py-3 px-4 mb-6">
+        <p id="guest-name" class="font-semibold text-lg text-goldLight">Tamu Undangan</p>
+      </div>
+      <button onclick="openInvitation()" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-goldDark via-gold to-goldLight text-emeraldDark font-bold px-7 py-3.5 rounded-full shadow-goldGlow hover:scale-105 transition-transform">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <span id="view-cover-btn">Buka Undangan</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tombol Kontrol Mengambang -->
+  <div class="fixed bottom-5 right-4 z-40 flex flex-col gap-2.5">
+    <button onclick="openShareModal()" title="Buat Link Tamu & Bagikan" class="admin-only hidden w-12 h-12 rounded-full bg-gold text-emeraldDark border border-emeraldDark/20 shadow-luxury flex items-center justify-center hover:scale-105 transition-transform">
+      <i class="fa-solid fa-share-nodes"></i>
+    </button>
+    <button id="music-toggle" onclick="toggleMusic()" aria-label="Putar/Jeda Musik" class="w-12 h-12 rounded-full bg-emeraldDark border border-gold/60 text-goldLight shadow-luxury flex items-center justify-center hover:scale-105 transition-transform">
+      <i id="music-icon" class="fa-solid fa-music"></i>
+    </button>
+  </div>
+
+  <!-- Navigasi Atas -->
+  <header class="sticky top-0 z-30 bg-emeraldDark/95 backdrop-blur-md border-b border-gold/25 text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#beranda" class="font-serifDisplay text-xl sm:text-2xl font-bold text-goldLight tracking-wide flex items-center gap-2.5 shrink-0">
+        <span id="view-nav-logo-wrap" class="w-9 h-9 rounded-full bg-gold/15 border border-gold/55 flex items-center justify-center text-goldLight text-sm overflow-hidden shrink-0">
+          <img id="view-nav-logo-img" src="" alt="Logo" class="w-full h-full object-cover hidden">
+          <i id="view-nav-logo-icon" class="fa-solid fa-moon"></i>
+        </span>
+        <span id="view-nav-brand">Pondok Pesantren Miftahul Huda</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-ivory/90">
+        <a href="#waktu-lokasi" class="hover:text-goldLight transition-colors">Waktu &amp; Lokasi</a>
+        <a href="#rangkaian-acara" class="hover:text-goldLight transition-colors">Rangkaian Acara</a>
+        <a href="#video" class="hover:text-goldLight transition-colors">Video</a>
+        <a href="#galeri" class="hover:text-goldLight transition-colors">Galeri</a>
+        <a href="#wisudawan" class="hover:text-goldLight transition-colors">Data Wisudawan</a>
+        <a href="#rsvp" class="hover:text-goldLight transition-colors">RSVP &amp; Doa</a>
+      </nav>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button onclick="openShareModal()" class="admin-only hidden text-xs bg-gold/20 border border-gold/50 text-goldLight px-3 py-2 rounded-full hover:bg-gold hover:text-emeraldDark transition-colors font-semibold">
+          <i class="fa-solid fa-paper-plane mr-1"></i> Bagikan
+        </button>
+        <a href="#rsvp" class="text-xs sm:text-sm bg-emeraldDeep/90 border border-gold/55 text-goldLight px-5 py-2 rounded-full hover:bg-gold hover:text-emeraldDark transition-colors font-semibold">
+          Konfirmasi
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="islamic-pattern text-ivory py-16 sm:py-24 px-4 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center">
+      <div id="view-hero-logo-box" class="hidden w-24 h-24 rounded-2xl mx-auto mb-5 overflow-hidden border-2 border-gold/60 bg-emeraldDeep shadow-goldGlow">
+        <img id="view-hero-logo-img" src="" alt="Logo Hero" class="w-full h-full object-cover">
+      </div>
+      <div id="view-hero-badge" class="inline-block px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-goldLight text-xs uppercase tracking-[0.2em] mb-6 animate-float-slow">
+        Wisuda Akbar ke-46 • Generasi Penghafal Al-Qur'an
+      </div>
+      <h2 class="font-serifDisplay text-4xl sm:text-6xl font-bold text-white leading-tight mb-4">
+        <span id="view-hero-title">Wisuda Tahfidz Al-Qur'an</span><br>
+        <span id="view-hero-subtitle" class="text-goldLight">Pondok Pesantren Miftahul Huda</span>
+      </h2>
+      <p id="view-hero-arabic" class="font-arabic text-2xl sm:text-3xl text-goldLight/95 my-6 leading-relaxed">
+        خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
+      </p>
+      <p id="view-hero-quote" class="text-sm sm:text-base text-ivory/80 max-w-2xl mx-auto mb-7 italic">
+        "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya." (HR. Bukhari)
+      </p>
+
+      <!-- Ucapan Pembukaan & Ajakan Undangan -->
+      <div class="max-w-2xl mx-auto mb-10 bg-emeraldDeep/80 ornament-border rounded-2xl p-5 sm:p-6 text-ivory/90 shadow-luxury">
+        <p id="view-hero-greeting" class="font-arabic text-xl sm:text-2xl text-goldLight mb-2">
+          السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+        </p>
+        <p id="view-hero-invitation" class="text-xs sm:text-sm leading-relaxed text-ivory/85">
+          Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada prosesi Wisuda Akbar para penghafal Al-Qur'an. Kehadiran dan doa Bapak/Ibu/Saudara/i merupakan kebahagiaan serta kehormatan bagi keluarga besar pesantren dan para wisudawan.
+        </p>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-xl mx-auto mb-10">
+        <div class="bg-emeraldDeep/90 ornament-border rounded-2xl p-3 sm:p-5">
+          <div id="cd-days" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-goldLight">00</div>
+          <div class="text-xs uppercase tracking-wider text-ivory/75 mt-1">Hari</div>
+        </div>
+        <div class="bg-emeraldDeep/90 ornament-border rounded-2xl p-3 sm:p-5">
+          <div id="cd-hours" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-goldLight">00</div>
+          <div class="text-xs uppercase tracking-wider text-ivory/75 mt-1">Jam</div>
+        </div>
+        <div class="bg-emeraldDeep/90 ornament-border rounded-2xl p-3 sm:p-5">
+          <div id="cd-minutes" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-goldLight">00</div>
+          <div class="text-xs uppercase tracking-wider text-ivory/75 mt-1">Menit</div>
+        </div>
+        <div class="bg-emeraldDeep/90 ornament-border rounded-2xl p-3 sm:p-5">
+          <div id="cd-seconds" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-goldLight">00</div>
+          <div class="text-xs uppercase tracking-wider text-ivory/75 mt-1">Detik</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#waktu-lokasi" class="inline-flex items-center gap-2 bg-gold text-emeraldDark font-semibold px-6 py-3 rounded-full hover:bg-goldLight transition-colors">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Waktu &amp; Lokasi</span>
+        </a>
+        <a href="#wisudawan" class="inline-flex items-center gap-2 bg-emeraldDeep border border-gold/50 text-goldLight font-semibold px-6 py-3 rounded-full hover:bg-emeraldSoft transition-colors">
+          <i class="fa-solid fa-users"></i>
+          <span>Data Wisudawan</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL EDITOR LENGKAP DATA UNDANGAN (KHUSUS ADMIN)                      -->
+  <!-- ===================================================================== -->
+  <section id="admin-editor-panel" class="admin-only hidden py-8 px-4 bg-amber-50 border-b-2 border-amber-300">
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-luxury border-2 border-amber-400">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-200">
+        <div>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-700">Panel Pengelola Data Undangan</span>
+          <h3 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-emeraldDark">Kelola Seluruh Data Undangan</h3>
+          <p class="text-xs text-inkMuted mt-0.5">Semua perubahan langsung tersimpan di browser &amp; otomatis tampil pada undangan tamu.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportFullBackupJson()" class="bg-ivoryWarm text-emeraldDark border border-gold/45 text-xs font-bold px-3.5 py-2.5 rounded-xl hover:bg-gold/20 transition-colors" title="Unduh cadangan seluruh data, foto, logo & wisudawan">
+            <i class="fa-solid fa-download mr-1"></i> Backup Data
+          </button>
+          <label class="cursor-pointer bg-ivoryWarm text-emeraldDark border border-gold/45 text-xs font-bold px-3.5 py-2.5 rounded-xl hover:bg-gold/20 transition-colors" title="Pulihkan data dari file backup JSON">
+            <i class="fa-solid fa-upload mr-1"></i> Pulihkan Backup
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importFullBackupJson(event)">
+          </label>
+          <button onclick="resetAllInvitationData()" class="bg-ivoryWarm text-red-700 border border-red-200 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-50 transition-colors">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Default
+          </button>
+          <button onclick="saveAllAdminData()" class="bg-emeraldDark text-goldLight text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-emeraldDeep transition-colors shadow-sm">
+            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Semua Data Undangan
+          </button>
+        </div>
+      </div>
+
+      <p id="admin-save-status" class="text-xs bg-emerald-50 text-emeraldDark border border-emerald-200 rounded-xl px-4 py-2.5 font-semibold mb-6 hidden"></p>
+
+      <!-- Tab Navigasi Editor Admin -->
+      <div class="flex flex-wrap gap-2 mb-6 text-xs font-bold">
+        <button type="button" id="admin-tab-utama" onclick="switchAdminTab('utama')" class="px-4 py-2 rounded-xl bg-emeraldDark text-goldLight">
+          1. Sampul, Hero &amp; Countdown
+        </button>
+        <button type="button" id="admin-tab-acara" onclick="switchAdminTab('acara')" class="px-4 py-2 rounded-xl bg-ivoryWarm text-emeraldDark border border-gold/30 hover:bg-gold/15">
+          2. Waktu, Lokasi &amp; Rundown
+        </button>
+        <button type="button" id="admin-tab-media" onclick="switchAdminTab('media')" class="px-4 py-2 rounded-xl bg-ivoryWarm text-emeraldDark border border-gold/30 hover:bg-gold/15">
+          3. Edit Galeri Foto &amp; Foto Logo
+        </button>
+        <button type="button" id="admin-tab-peserta" onclick="switchAdminTab('peserta')" class="px-4 py-2 rounded-xl bg-ivoryWarm text-emeraldDark border border-gold/30 hover:bg-gold/15">
+          4. Tambah / Edit Wisudawan &amp; RSVP
+        </button>
+      </div>
+
+      <!-- TAB 1: SAMPUL, HERO & COUNTDOWN -->
+      <div id="admin-pane-utama" class="space-y-4 text-xs">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Nama Lembaga / Pesantren (Navigasi &amp; Sampul)</label>
+            <input type="text" id="edit-org-name" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Judul Sampul Pembuka</label>
+            <input type="text" id="edit-cover-title" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Badge Atas Hero</label>
+            <input type="text" id="edit-hero-badge" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Judul Utama Hero</label>
+            <input type="text" id="edit-hero-title" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Subjudul Hero</label>
+            <input type="text" id="edit-hero-subtitle" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Tanggal Target Hitung Mundur (YYYY-MM-DDTHH:MM)</label>
+            <input type="datetime-local" id="edit-countdown-target" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Teks Arab / Hadits Hero</label>
+            <input type="text" id="edit-hero-arabic" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory font-arabic text-base">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Terjemahan / Kutipan Hero</label>
+            <input type="text" id="edit-hero-quote" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Salam / Ucapan Pembukaan Undangan</label>
+            <input type="text" id="edit-hero-greeting" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory font-arabic text-base">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Teks Ajakan Undangan</label>
+            <textarea id="edit-hero-invitation" rows="2" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory"></textarea>
+          </div>
+        </div>
+        <div class="bg-ivory/80 p-4 rounded-2xl border border-gold/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-emeraldDark text-sm">Pengaturan &amp; Ganti Musik Latar</h4>
+              <p class="text-inkMuted">Ganti musik lewat upload file audio, pilih daftar musik siap pakai, atau masukkan tautan audio.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDark text-goldLight font-bold hover:bg-emeraldDeep">
+                <i class="fa-solid fa-file-audio"></i>
+                <span>Upload File Musik</span>
+                <input type="file" accept="audio/*" class="hidden" onchange="handleMusicUpload(event)">
+              </label>
+              <button type="button" id="admin-music-preview-btn" onclick="previewAdminMusic()" class="px-3.5 py-2 rounded-xl bg-gold/25 border border-gold/50 text-emeraldDark font-bold hover:bg-gold/35">
+                <i class="fa-solid fa-play mr-1"></i> Tes Putar Musik
+              </button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-emeraldDark mb-1">Pilih Musik Siap Pakai</label>
+              <select id="edit-music-preset" onchange="selectMusicPreset(this.value)" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-white">
+                <option value="">-- Pilih Preset Musik --</option>
+                <option value="https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=islamic-ramadan-background-126776.mp3">Nuansa Islami Tenang (Default)</option>
+                <option value="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=relaxing-music.mp3">Instrumental Lembut &amp; Khidmat</option>
+                <option value="https://cdn.pixabay.com/download/audio/2022/10/25/audio_958c4d9f1b.mp3?filename=peaceful-piano-loop-124455.mp3">Piano Tenang Wisuda</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-emeraldDark mb-1">URL / Sumber Audio Musik Latar</label>
+              <input type="text" id="edit-music-url" oninput="applyMusicSource(this.value)" placeholder="https://... atau hasil upload file audio" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-white text-[11px]">
+            </div>
+          </div>
+          <p id="admin-music-info" class="text-[11px] text-inkMuted"></p>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-emeraldDark mb-1">URL Google Apps Script RSVP (Opsional)</label>
+          <input type="url" id="edit-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+        </div>
+      </div>
+
+      <!-- TAB 2: WAKTU, LOKASI & RUNDOWN -->
+      <div id="admin-pane-acara" class="hidden space-y-6 text-xs">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Hari &amp; Tanggal Acara</label>
+            <input type="text" id="edit-date-text" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Waktu / Jam Acara</label>
+            <input type="text" id="edit-time-text" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Dress Code</label>
+            <input type="text" id="edit-dresscode" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Nama Gedung / Tempat</label>
+            <input type="text" id="edit-venue-name" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Alamat Lengkap</label>
+            <input type="text" id="edit-venue-address" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Link Google Maps</label>
+            <input type="url" id="edit-maps-url" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Link Live YouTube</label>
+            <input type="url" id="edit-youtube-live-url" placeholder="https://youtube.com/live/... atau https://youtu.be/..." class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+          <div>
+            <label class="block font-semibold text-emeraldDark mb-1">Link Instagram (IG)</label>
+            <input type="url" id="edit-instagram-url" placeholder="https://www.instagram.com/username/" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-ivory">
+          </div>
+        </div>
+
+        <!-- Editor Rangkaian Acara (Rundown) -->
+        <div class="bg-ivory/80 p-4 rounded-2xl border border-gold/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-emeraldDark text-sm">Susunan / Rangkaian Acara</h4>
+              <p class="text-[11px] text-inkMuted">Atur hari &amp; tanggal, jam, judul, serta deskripsi tiap agenda, lalu klik tombol tambah untuk menambah baris baru.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="addRundownRow()" class="px-3.5 py-1.5 rounded-lg bg-emeraldDark text-goldLight font-bold hover:bg-emeraldDeep">
+                <i class="fa-solid fa-plus mr-1"></i> Tambah Menu / Agenda
+              </button>
+            </div>
+          </div>
+          <div id="admin-rundown-list" class="space-y-2.5"></div>
+          <div class="pt-1 flex justify-end">
+            <button type="button" onclick="addRundownRow()" class="px-3.5 py-1.5 rounded-lg bg-ivoryWarm border border-gold/45 text-emeraldDark font-bold hover:bg-gold/20">
+              <i class="fa-solid fa-circle-plus mr-1"></i> Tambah Agenda Lagi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: EDIT GALERI FOTO & TAMBAHAN FOTO LOGO -->
+      <div id="admin-pane-media" class="hidden space-y-6 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-ivory/80 p-4 rounded-2xl border border-gold/30">
+          <div>
+            <h4 class="font-bold text-emeraldDark text-sm">Edit Galeri Foto &amp; Video</h4>
+            <p class="text-inkMuted">Ganti foto per item, upload foto/video baru, ubah keterangan, atau tambah URL media.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDark text-goldLight font-bold hover:bg-emeraldDeep">
+              <i class="fa-solid fa-camera"></i>
+              <span>Upload Foto Baru</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handleGalleryUpload(event, 'image')">
+            </label>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold/25 border border-gold/50 text-emeraldDark font-bold hover:bg-gold/35">
+              <i class="fa-solid fa-video"></i>
+              <span>Upload Video</span>
+              <input type="file" accept="video/*" class="hidden" onchange="handleGalleryUpload(event, 'video')">
+            </label>
+            <button type="button" onclick="addGalleryUrlRow()" class="px-3.5 py-2 rounded-xl bg-ivoryWarm border border-gold/40 text-emeraldDark font-bold hover:bg-gold/20">
+              <i class="fa-solid fa-link mr-1"></i> Tambah Link Media
+            </button>
+          </div>
+        </div>
+        <div id="admin-gallery-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Bagian Tambahan Foto-foto untuk Logo -->
+        <div class="bg-ivory/80 p-4 sm:p-5 rounded-2xl border border-gold/35 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-emeraldDark text-sm">Foto-Foto Logo (Navigasi, Sampul &amp; Hero)</h4>
+              <p class="text-inkMuted">Pilih salah satu foto logo di bawah, upload foto logo baru, atau pakai ikon standar bulan sabit.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emeraldDark text-goldLight font-bold hover:bg-emeraldDeep">
+                <i class="fa-solid fa-image"></i>
+                <span>Upload Foto Logo</span>
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleLogoUpload(event)">
+              </label>
+              <button type="button" onclick="useDefaultLogoIcon()" class="px-3.5 py-2 rounded-xl bg-ivoryWarm border border-gold/40 text-emeraldDark font-bold hover:bg-gold/20">
+                Pakai Ikon Standar
+              </button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-emeraldDark mb-1">URL Foto Logo Aktif (atau pilih dari galeri logo)</label>
+              <input type="text" id="edit-logo-url" oninput="previewCustomLogoUrl(this.value)" placeholder="https://... atau pilih kartu logo di bawah" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-white text-[11px]">
+            </div>
+            <div>
+              <label class="block font-semibold text-emeraldDark mb-1">Tambah Foto Logo Baru via Link + Nama</label>
+              <div class="flex gap-2">
+                <input type="text" id="new-logo-name" placeholder="Nama logo" class="w-2/5 px-2.5 py-2 rounded-lg border border-gold/50 bg-white">
+                <input type="text" id="new-logo-src" placeholder="URL gambar logo" class="w-3/5 px-2.5 py-2 rounded-lg border border-gold/50 bg-white">
+                <button type="button" onclick="addLogoByUrl()" class="px-3 py-2 rounded-lg bg-emeraldDark text-goldLight font-bold shrink-0">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-logo-gallery" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TAMBAH / EDIT WISUDAWAN & KELOLA RSVP -->
+      <div id="admin-pane-peserta" class="hidden space-y-6 text-xs">
+        <!-- Form Tambah Wisudawan Manual -->
+        <form onsubmit="addWisudawanManual(event)" class="bg-ivory/80 p-4 rounded-2xl border border-gold/30">
+          <h4 class="font-bold text-emeraldDark text-sm mb-3">Tambah Peserta Wisuda Manual</h4>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="text" id="new-w-nama" required placeholder="Nama Lengkap Peserta" class="px-3 py-2 rounded-lg border border-gold/50 bg-white lg:col-span-2">
+            <input type="text" id="new-w-asal" required placeholder="Asal Daerah (cth: Wonosobo)" class="px-3 py-2 rounded-lg border border-gold/50 bg-white">
+            <select id="new-w-kategori" class="px-3 py-2 rounded-lg border border-gold/50 bg-white">
+              <option value="30 Juz">30 Juz</option>
+              <option value="Mutqin">Mutqin</option>
+            </select>
+            <div class="flex gap-2">
+              <input type="text" id="new-w-predikat" value="Mumtaz" placeholder="Predikat" class="w-full px-3 py-2 rounded-lg border border-gold/50 bg-white">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-emeraldDark text-goldLight font-bold hover:bg-emeraldDeep shrink-0">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Daftar Ringkas Peserta untuk Edit Cepat / Hapus -->
+        <div class="bg-ivory/80 p-4 rounded-2xl border border-gold/30">
+          <h4 class="font-bold text-emeraldDark text-sm mb-3">Daftar Peserta Tersimpan (<span id="admin-peserta-total">0</span>)</h4>
+          <div id="admin-peserta-list" class="max-h-56 overflow-y-auto divide-y divide-gold/20 bg-white rounded-xl border border-gold/25"></div>
+        </div>
+
+        <!-- Kelola Ucapan & RSVP Tamu -->
+        <div class="bg-ivory/80 p-4 rounded-2xl border border-gold/30">
+          <h4 class="font-bold text-emeraldDark text-sm mb-3">Moderasi Ucapan &amp; Kehadiran Tamu</h4>
+          <div id="admin-wishes-list" class="max-h-48 overflow-y-auto space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waktu & Lokasi -->
+  <section id="waktu-lokasi" class="py-14 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Save The Date</p>
+        <h3 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-emeraldDark">Waktu &amp; Lokasi Acara</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-luxury ornament-border">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldDark text-goldLight flex items-center justify-center text-xl mb-5">
+            <i class="fa-regular fa-calendar"></i>
+          </div>
+          <h4 class="font-serifDisplay text-2xl font-bold text-emeraldDark mb-3">Hari &amp; Tanggal</h4>
+          <p id="view-date-text" class="text-base font-semibold text-ink mb-1">Ahad, 27 Desember 2026</p>
+          <p id="view-time-text" class="text-sm text-inkMuted mb-4">Pukul 08.00 WIB – Selesai</p>
+          <div class="p-3.5 rounded-xl bg-ivoryWarm text-xs text-inkMuted mb-4">
+            <i class="fa-solid fa-shirt text-goldDark mr-1.5"></i>
+            <strong>Dress Code:</strong> <span id="view-dresscode">Busana Muslim / Muslimah Sopan (Nuansa Putih / Hijau Emerald).</span>
+          </div>
+          <button onclick="addToCalendar()" class="inline-flex items-center gap-2 bg-ivoryWarm border border-gold/50 text-emeraldDark text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-gold/20 transition-colors">
+            <i class="fa-regular fa-calendar-plus"></i>
+            <span>Simpan ke Google Calendar</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-luxury ornament-border">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldDark text-goldLight flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h4 class="font-serifDisplay text-2xl font-bold text-emeraldDark mb-3">Lokasi Acara</h4>
+          <p id="view-venue-name" class="text-base font-semibold text-ink mb-1">Aula Utama Pondok Pesantren Miftahul Huda</p>
+          <p id="view-venue-address" class="text-sm text-inkMuted mb-5">Jl. Raya Wonosobo – Kertek, Kabupaten Wonosobo, Jawa Tengah</p>
+          <a id="view-maps-url" href="https://maps.google.com/?q=Wonosobo+Jawa+Tengah" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emeraldDark text-goldLight text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-emeraldDeep transition-colors">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Buka Petunjuk Arah (Maps)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rangkaian Acara -->
+  <section id="rangkaian-acara" class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Agenda Kegiatan</p>
+        <h3 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-emeraldDark">Rangkaian Acara</h3>
+      </div>
+
+      <div id="rundown-list" class="bg-white rounded-3xl p-6 sm:p-8 shadow-luxury ornament-border space-y-4">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Video & Galeri -->
+  <section id="video" class="py-12 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">Dokumentasi</p>
+        <h3 class="font-serifDisplay text-3xl sm:text-4xl font-bold text-emeraldDark">Video &amp; Galeri Kegiatan</h3>
+        <p class="text-xs text-inkMuted mt-2">Momen perjuangan para santri dalam menghafal dan memurojaah Al-Qur'an.</p>
+      </div>
+
+      <div id="galeri">
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DATA WISUDAWAN & WISUDAWATI                                           -->
+  <!-- ===================================================================== -->
+  <section id="wisudawan" class="py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-9">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-goldDark font-bold mb-2">DAFTAR PESERTA WISUDA</p>
+        <h3 class="font-serifDisplay text-4xl sm:text-[52px] font-bold text-emeraldDark leading-tight mb-2.5">
+          Data Wisudawan &amp; Wisudawati
+        </h3>
+        <p class="text-xs sm:text-[15px] text-inkMuted">
+          Cari nama peserta atau saring berdasarkan kategori capaian hafalan Al-Qur'an.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 max-w-[460px] mx-auto mb-9">
+        <div class="bg-white rounded-2xl py-6 px-4 text-center shadow-card border border-gold/25">
+          <div id="stat-30-juz" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-emeraldDark leading-none mb-2">0</div>
+          <div class="text-xs text-inkMuted font-medium">Wisudawan 30 Juz</div>
+        </div>
+        <div class="bg-white rounded-2xl py-6 px-4 text-center shadow-card border border-gold/25">
+          <div id="stat-mutqin" class="font-serifDisplay text-3xl sm:text-4xl font-bold text-emeraldDark leading-none mb-2">0</div>
+          <div class="text-xs text-inkMuted font-medium">Wisudawan Mutqin</div>
+        </div>
+      </div>
+
+      <div id="wisudawan-toolbar" class="bg-white rounded-2xl p-4 sm:px-6 sm:py-4 shadow-card border border-gold/25 mb-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="filter-btn-semua" onclick="setWisudawanFilter('semua')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emeraldDark text-white transition-colors">
+            Semua (<span id="count-semua">0</span>)
+          </button>
+          <button id="filter-btn-30juz" onclick="setWisudawanFilter('30 Juz')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-ivoryWarm text-emeraldDark hover:bg-gold/20 transition-colors">
+            30 Juz
+          </button>
+          <button id="filter-btn-mutqin" onclick="setWisudawanFilter('Mutqin')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-ivoryWarm text-emeraldDark hover:bg-gold/20 transition-colors">
+            Mutqin
+          </button>
+        </div>
+
+        <div id="wisudawan-admin-actions" class="hidden flex-wrap items-center justify-center gap-2.5">
+          <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldDark text-white text-xs font-bold hover:bg-emeraldDeep transition-colors">
+            <i class="fa-solid fa-file-excel text-goldLight"></i>
+            <span>Import Excel</span>
+            <input type="file" id="excel-upload" accept=".xlsx, .xls, .csv" class="hidden" onchange="handleExcelUpload(event)">
+          </label>
+          <button onclick="exportWisudawanExcel()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivoryWarm text-emeraldDark border border-gold/45 text-xs font-bold hover:bg-gold/20 transition-colors">
+            <i class="fa-solid fa-download text-goldDark"></i>
+            <span>Export Excel</span>
+          </button>
+          <button onclick="clearAllWisudawan()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50/90 text-red-600 border border-red-200 text-xs font-bold hover:bg-red-100 transition-colors">
+            <i class="fa-regular fa-trash-can"></i>
+            <span>Hapus Semua</span>
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-inkMuted text-xs"></i>
+          <input type="text" id="search-wisudawan" oninput="renderWisudawanCards()" placeholder="Cari nama atau asal daerah..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gold/35 bg-ivory/70 text-xs text-ink placeholder:text-inkMuted/75 focus:border-emeraldDark focus:bg-white focus:outline-none">
+        </div>
+      </div>
+
+      <div id="wisudawan-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Detail Capaian Peserta -->
+  <div id="detail-peserta-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 sm:p-7 shadow-2xl ornament-border relative">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivoryWarm text-inkMuted hover:text-emeraldDark flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span id="modal-peserta-badge" class="inline-block px-3.5 py-1 rounded-full bg-emeraldDark text-goldLight text-[11px] font-bold mb-3">30 Juz</span>
+      <h4 id="modal-peserta-nama" class="font-serifDisplay text-2xl font-bold text-emeraldDark mb-4 leading-snug">-</h4>
+      <div class="space-y-2.5 text-xs sm:text-sm text-inkMuted bg-ivoryWarm/85 p-4 rounded-2xl border border-gold/25">
+        <p><i class="fa-solid fa-location-dot text-goldDark w-5"></i> <strong>Asal Daerah:</strong> <span id="modal-peserta-asal">-</span></p>
+        <p><i class="fa-solid fa-award text-goldDark w-5"></i> <strong>Predikat:</strong> <span id="modal-peserta-predikat">-</span></p>
+        <p><i class="fa-solid fa-book-quran text-goldDark w-5"></i> <strong>Capaian Hafalan:</strong> <span id="modal-peserta-hafalan">-</span></p>
+      </div>
+      <button onclick="closeDetailModal()" class="mt-5 w-full py-2.5 rounded-xl bg-emeraldDark text-goldLight text-xs font-bold hover:bg-emeraldDeep transition-colors">
+        Tutup Detail
+      </button>
+    </div>
+  </div>
+
+  <!-- RSVP & Ucapan Doa -->
+  <section id="rsvp" class="py-16 px-4">
+    <div class="max-w-5xl mx-auto grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-5 bg-emeraldDark text-ivory rounded-3xl p-6 sm:p-8 shadow-luxury ornament-border">
+        <h3 class="font-serifDisplay text-3xl font-bold text-goldLight mb-2">Konfirmasi Kehadiran</h3>
+        <p class="text-xs text-ivory/75 mb-6">Mohon isi formulir berikut untuk konfirmasi kehadiran dan kirimkan doa terbaik untuk para wisudawan.</p>
+
+        <form id="rsvp-form" onsubmit="submitRsvp(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-medium text-goldLight mb-1">Nama Lengkap</label>
+            <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-2.5 rounded-xl bg-emeraldDeep border border-gold/40 text-sm text-white placeholder:text-ivory/40 focus:outline-none">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-goldLight mb-1">Kehadiran</label>
+              <select id="rsvp-status" class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-gold/40 text-sm text-white focus:outline-none">
+                <option value="Hadir">InsyaAllah Hadir</option>
+                <option value="Tidak Hadir">Berhalangan Hadir</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-goldLight mb-1">Jumlah Tamu</label>
+              <select id="rsvp-guests" class="w-full px-3 py-2.5 rounded-xl bg-emeraldDeep border border-gold/40 text-sm text-white focus:outline-none">
+                <option value="1 Orang">1 Orang</option>
+                <option value="2 Orang">2 Orang</option>
+                <option value="3 Orang">3 Orang</option>
+                <option value="4+ Orang">4+ Orang</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-goldLight mb-1">Ucapan &amp; Doa Restu</label>
+            <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan doa untuk para wisudawan..." class="w-full px-4 py-2.5 rounded-xl bg-emeraldDeep border border-gold/40 text-sm text-white placeholder:text-ivory/40 focus:outline-none"></textarea>
+          </div>
+          <button type="submit" id="rsvp-submit-btn" class="w-full bg-gradient-to-r from-goldDark via-gold to-goldLight text-emeraldDark font-bold py-3 rounded-xl hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+            <span>Kirim Ucapan &amp; Konfirmasi</span>
+          </button>
+          <p id="rsvp-feedback" class="text-xs text-center text-goldLight hidden"></p>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-luxury ornament-border flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-serifDisplay text-3xl font-bold text-emeraldDark">Doa &amp; Ucapan Tamu</h3>
+          <div class="flex items-center gap-2">
+            <button onclick="fetchWishesFromSheets()" title="Segarkan Ucapan" class="text-xs w-7 h-7 rounded-full bg-ivoryWarm text-emeraldDark hover:bg-gold/30 flex items-center justify-center">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <span id="wishes-count" class="text-xs px-3 py-1 rounded-full bg-ivoryWarm text-emeraldDark font-semibold">Memuat...</span>
+          </div>
+        </div>
+        <div id="wishes-list" class="space-y-3.5 overflow-y-auto max-h-[380px] pr-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Login Admin -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full rounded-3xl p-6 shadow-2xl ornament-border relative">
+      <button onclick="closeAdminLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivoryWarm text-inkMuted hover:text-emeraldDark flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-12 h-12 rounded-2xl bg-emeraldDark text-goldLight flex items-center justify-center text-lg mb-3">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h4 class="font-serifDisplay text-2xl font-bold text-emeraldDark mb-1">Login Panitia / Admin</h4>
+      <p class="text-xs text-inkMuted mb-4">Masukkan PIN khusus panitia untuk mengelola seluruh data undangan dan membuat link tamu.</p>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin (Default: 462026)" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-ivory text-sm focus:outline-none focus:border-emeraldDark">
+        <p id="admin-pin-error" class="text-xs text-red-600 hidden">PIN salah. Akses ditolak.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldDark text-goldLight text-xs font-bold hover:bg-emeraldDeep transition-colors">
+          Masuk Mode Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Generator Link Share WhatsApp (Khusus Admin) -->
+  <div id="share-modal" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl p-6 sm:p-7 shadow-2xl ornament-border relative">
+      <button onclick="closeShareModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivoryWarm text-inkMuted hover:text-emeraldDark flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h4 class="font-serifDisplay text-2xl font-bold text-emeraldDark mb-1">Bagikan Undangan Tamu</h4>
+      <p class="text-xs text-inkMuted mb-4">Tautan otomatis dalam <strong>Mode Pengunjung (Read-Only)</strong> sehingga tamu tidak dapat mengubah data undangan.</p>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDark mb-1">Nama Tamu Undangan</label>
+          <input type="text" id="share-guest-input" oninput="updateSharePreview()" placeholder="Contoh: Bapak H. Ahmad Fauzi" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-ivory text-sm focus:outline-none focus:border-emeraldDark">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emeraldDark mb-1">Tautan Undangan Khusus Tamu</label>
+          <input type="text" id="share-link-output" readonly class="w-full px-3.5 py-2 rounded-xl border border-gold/30 bg-ivoryWarm text-xs text-inkMuted">
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="copyShareLink()" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emeraldDark text-goldLight text-xs font-semibold hover:bg-emeraldDeep transition-colors">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copy-btn-text">Salin Link</span>
+          </button>
+          <button onclick="shareToWhatsApp()" class="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Kirim WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="islamic-pattern text-ivory/80 py-12 px-4 text-center border-t border-gold/30">
+    <p class="font-arabic text-2xl text-goldLight mb-3">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</p>
+    <p class="text-sm max-w-md mx-auto mb-6">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+    </p>
+    <div id="view-social-links" class="flex flex-wrap items-center justify-center gap-3 mb-5">
+      <a id="view-youtube-live-url" href="#" target="_blank" rel="noopener"
+         class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600/90 hover:bg-red-600 text-white text-xs font-semibold shadow transition-colors">
+        <i class="fa-brands fa-youtube text-sm"></i>
+        <span>Live Streaming YouTube</span>
+      </a>
+      <a id="view-instagram-url" href="#" target="_blank" rel="noopener"
+         class="hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emeraldDeep/90 hover:bg-emeraldDeep border border-gold/50 text-goldLight text-xs font-semibold shadow transition-colors">
+        <i class="fa-brands fa-instagram text-sm"></i>
+        <span>Instagram</span>
+      </a>
+    </div>
+    <div class="flex items-center justify-center gap-2 text-xs text-goldLight/80">
+      <span>© 2026 Panitia Wisuda Akbar <span id="view-footer-org">Pondok Pesantren Miftahul Huda</span></span>
+      <button onclick="openAdminLogin()" title="Akses Panitia" class="opacity-40 hover:opacity-100 transition-opacity ml-1">
+        <i class="fa-solid fa-key text-[10px]"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI KEAMANAN ADMIN & STORAGE
+    // =========================================================================
+    const ADMIN_PIN = "462026";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbx0anX880GCUfgqoR0m_cE1LUfbBaMk-pomxyjjGzjwSXvIhZ9jHM_9fXskJv9cop4/exec";
+    const DEFAULT_MUSIC_URL = "https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=islamic-ramadan-background-126776.mp3";
+
+    let isAdmin = false;
+    try {
+      isAdmin = sessionStorage.getItem('wisuda46_is_admin') === 'true';
+    } catch (e) {
+      isAdmin = false;
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestParam = urlParams.get('to');
+    const adminParam = urlParams.get('admin');
+
+    if (guestParam) {
+      document.getElementById('guest-name').textContent = guestParam;
+      document.getElementById('rsvp-name').value = guestParam;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    function applyRolePermissions() {
+      const adminElements = document.querySelectorAll('.admin-only');
+      const adminBanner = document.getElementById('admin-banner');
+
+      const toolbar = document.getElementById('wisudawan-toolbar');
+      const adminActions = document.getElementById('wisudawan-admin-actions');
+
+      if (isAdmin) {
+        adminElements.forEach(el => el.classList.remove('hidden'));
+        adminBanner.classList.remove('hidden');
+        if (toolbar) {
+          toolbar.classList.remove('md:justify-between');
+          toolbar.classList.add('lg:justify-between');
+        }
+        if (adminActions) {
+          adminActions.classList.remove('hidden');
+          adminActions.classList.add('flex');
+        }
+        const cover = document.getElementById('cover-modal');
+        if (cover) {
+          cover.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+        }
+        loadAdminEditorFields();
+        renderAdminLists();
+      } else {
+        adminElements.forEach(el => el.classList.add('hidden'));
+        adminBanner.classList.add('hidden');
+        if (toolbar) {
+          toolbar.classList.remove('lg:justify-between');
+          toolbar.classList.add('md:justify-between');
+        }
+        if (adminActions) {
+          adminActions.classList.remove('flex');
+          adminActions.classList.add('hidden');
+        }
+      }
+    }
+
+    function openAdminLogin() {
+      if (isAdmin) {
+        applyRolePermissions();
+        return;
+      }
+      // Tutup sampul pembuka agar form login admin terlihat jelas & bisa diketik
+      const cover = document.getElementById('cover-modal');
+      if (cover) {
+        cover.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+      }
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const pinInput = document.getElementById('admin-pin-input');
+      pinInput.value = '';
+      setTimeout(() => pinInput.focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('admin-pin-error').classList.add('hidden');
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById('admin-pin-input').value.trim();
+      if (inputPin === ADMIN_PIN) {
+        isAdmin = true;
+        try {
+          sessionStorage.setItem('wisuda46_is_admin', 'true');
+        } catch (err) {}
+        closeAdminLogin();
+        applyRolePermissions();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      try {
+        sessionStorage.removeItem('wisuda46_is_admin');
+      } catch (err) {}
+      try {
+        const cleanUrl = window.location.origin + window.location.pathname + (guestParam ? `?to=${encodeURIComponent(guestParam)}` : '');
+        window.history.replaceState({}, document.title, cleanUrl);
+      } catch (err) {}
+      applyRolePermissions();
+    }
+
+    // =========================================================================
+    // 1B. PENYIMPANAN PERMANEN MEDIA (INDEXEDDB + KOMPRESI GAMBAR BASE64)
+    // =========================================================================
+    const MEDIA_DB_NAME = "Wisuda46MediaDB";
+    const MEDIA_STORE_NAME = "mediaStore";
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB tidak didukung"));
+          return;
+        }
+        const request = indexedDB.open(MEDIA_DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+            db.createObjectStore(MEDIA_STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveToMediaDB(key, value) {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, "readwrite");
+          tx.objectStore(MEDIA_STORE_NAME).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        console.warn("Fallback ke localStorage:", err);
+        return false;
+      }
+    }
+
+    async function loadFromMediaDB(key) {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE_NAME, "readonly");
+          const req = tx.objectStore(MEDIA_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function fileToCompressedDataURL(file, maxWidth = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => resolve(e.target.result);
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const outputType = file.type === "image/png" ? "image/png" : "image/jpeg";
+            resolve(canvas.toDataURL(outputType, quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function safeReadLocalJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function persistAllInvitationState() {
+      await saveToMediaDB("wisuda46_event_config", eventConfig);
+      await saveToMediaDB("wisuda46_rundown", rundownData);
+      await saveToMediaDB("wisuda46_gallery", galleryData);
+      await saveToMediaDB("wisuda46_logo_gallery", logoGalleryData);
+      await saveToMediaDB("wisuda46_wisudawan", dataWisudawan);
+      await saveToMediaDB("wisuda46_wishes", wishesData);
+
+      const pairs = [
+        ['wisuda46_event_config', eventConfig],
+        ['wisuda46_rundown', rundownData],
+        ['wisuda46_gallery', galleryData],
+        ['wisuda46_logo_gallery', logoGalleryData],
+        ['wisuda46_wisudawan', dataWisudawan],
+        ['wisuda46_wishes', wishesData]
+      ];
+      for (const [k, val] of pairs) {
+        try {
+          localStorage.setItem(k, JSON.stringify(val));
+        } catch (e) {}
+      }
+    }
+
+    const persistGalleryAndLogos = persistAllInvitationState;
+
+    async function hydratePersistedMedia() {
+      const [
+        savedConfig,
+        savedRundown,
+        savedGallery,
+        savedLogos,
+        savedWisudawan,
+        savedWishes
+      ] = await Promise.all([
+        loadFromMediaDB("wisuda46_event_config"),
+        loadFromMediaDB("wisuda46_rundown"),
+        loadFromMediaDB("wisuda46_gallery"),
+        loadFromMediaDB("wisuda46_logo_gallery"),
+        loadFromMediaDB("wisuda46_wisudawan"),
+        loadFromMediaDB("wisuda46_wishes")
+      ]);
+
+      let updated = false;
+      if (savedConfig && typeof savedConfig === "object") {
+        eventConfig = { ...eventConfig, ...savedConfig };
+        updated = true;
+      }
+      if (Array.isArray(savedRundown)) {
+        rundownData = savedRundown;
+        updated = true;
+      }
+      if (Array.isArray(savedGallery)) {
+        galleryData = savedGallery;
+        updated = true;
+      }
+      if (Array.isArray(savedLogos)) {
+        logoGalleryData = savedLogos;
+        updated = true;
+      }
+      if (Array.isArray(savedWisudawan)) {
+        dataWisudawan = savedWisudawan;
+        updated = true;
+      }
+      if (Array.isArray(savedWishes)) {
+        wishesData = savedWishes;
+        updated = true;
+      }
+
+      if (updated) {
+        renderAllInvitationViews();
+        renderWisudawanCards();
+        renderWishes();
+        if (isAdmin) {
+          loadAdminEditorFields();
+          renderAdminLists();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. DATA UNDANGAN TERPUSAT (BISA DIEDIT SEMUA DI PANEL ADMIN)
+    // =========================================================================
+    const defaultLogos = [
+      { id: "logo-1", name: "Emblem Bulan & Kaligrafi Emas", src: "https://images.unsplash.com/photo-1584286595398-a59f21d313f5?auto=format&fit=crop&w=400&q=80" },
+      { id: "logo-2", name: "Lencana Tahfidz Al-Qur'an", src: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=400&q=80" },
+      { id: "logo-3", name: "Segel Wisuda Akbar Pesantren", src: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=400&q=80" }
+    ];
+
+    const defaultEventConfig = {
+      orgName: "Pondok Pesantren Miftahul Huda",
+      logoUrl: "",
+      logoPresetId: "icon",
+      coverTitle: "Wisuda Akbar ke-46",
+      heroBadge: "Wisuda Akbar ke-46 • Generasi Penghafal Al-Qur'an",
+      heroTitle: "Wisuda Tahfidz Al-Qur'an",
+      heroSubtitle: "Pondok Pesantren Miftahul Huda",
+      heroArabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+      heroQuote: "\"Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.\" (HR. Bukhari)",
+      heroGreeting: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+      heroInvitation: "Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada prosesi Wisuda Akbar para penghafal Al-Qur'an. Kehadiran dan doa Bapak/Ibu/Saudara/i merupakan kebahagiaan serta kehormatan bagi keluarga besar pesantren dan para wisudawan.",
+      countdownTarget: "2026-12-27T08:00",
+      musicUrl: DEFAULT_MUSIC_URL,
+      gasUrl: DEFAULT_GAS_URL,
+      dateText: "Ahad, 27 Desember 2026",
+      timeText: "Pukul 08.00 WIB – Selesai",
+      dresscode: "Busana Muslim / Muslimah Sopan (Nuansa Putih / Hijau Emerald).",
+      venueName: "Aula Utama Pondok Pesantren Miftahul Huda",
+      venueAddress: "Jl. Raya Wonosobo – Kertek, Kabupaten Wonosobo, Jawa Tengah",
+      mapsUrl: "https://maps.google.com/?q=Wonosobo+Jawa+Tengah",
+      youtubeLiveUrl: "",
+      instagramUrl: ""
+    };
+
+    const defaultRundown = [
+      { tanggal: "Ahad, 27 Desember 2026", waktu: "08.00 – 08.30 WIB", judul: "Registrasi & Pembukaan", deskripsi: "Pembacaan ayat suci Al-Qur'an, shalawat, dan menyanyikan lagu Indonesia Raya." },
+      { tanggal: "Ahad, 27 Desember 2026", waktu: "08.30 – 09.30 WIB", judul: "Sambutan & Tausiyah", deskripsi: "Sambutan Pimpinan Pondok Pesantren dan Tausiyah Keutamaan Ahlul Qur'an." },
+      { tanggal: "Ahad, 27 Desember 2026", waktu: "09.30 – 11.00 WIB", judul: "Uji Publik & Prosesi Wisuda", deskripsi: "Sambung ayat interaktif bersama tamu undangan serta pengalungan medali dan syahadah." },
+      { tanggal: "Ahad, 27 Desember 2026", waktu: "11.00 – 12.00 WIB", judul: "Sungkeman, Doa Khotmil Qur'an & Foto Bersama", deskripsi: "Penyematan mahkota kemuliaan kepada orang tua, doa penutup, dan ramah tamah." }
+    ];
+
+    const defaultGallery = [
+      { type: "image", src: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=80", caption: "Setoran Hafalan & Tasmi' Al-Qur'an" },
+      { type: "image", src: "https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=80", caption: "Halaqah Murojaah Harian Santri" },
+      { type: "image", src: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=80", caption: "Qiyamullail & Doa Bersama" }
+    ];
+
+    let eventConfig = { ...defaultEventConfig, ...(safeReadLocalJSON('wisuda46_event_config', {}) || {}) };
+    let rundownData = safeReadLocalJSON('wisuda46_rundown', defaultRundown);
+    let galleryData = safeReadLocalJSON('wisuda46_gallery', defaultGallery);
+    let logoGalleryData = safeReadLocalJSON('wisuda46_logo_gallery', defaultLogos);
+
+    function bindAutoSaveConfigInputs() {
+      const fieldMap = {
+        'edit-org-name': 'orgName',
+        'edit-cover-title': 'coverTitle',
+        'edit-hero-badge': 'heroBadge',
+        'edit-hero-title': 'heroTitle',
+        'edit-hero-subtitle': 'heroSubtitle',
+        'edit-hero-arabic': 'heroArabic',
+        'edit-hero-quote': 'heroQuote',
+        'edit-hero-greeting': 'heroGreeting',
+        'edit-hero-invitation': 'heroInvitation',
+        'edit-countdown-target': 'countdownTarget',
+        'edit-gas-url': 'gasUrl',
+        'edit-date-text': 'dateText',
+        'edit-time-text': 'timeText',
+        'edit-dresscode': 'dresscode',
+        'edit-venue-name': 'venueName',
+        'edit-venue-address': 'venueAddress',
+        'edit-maps-url': 'mapsUrl',
+        'edit-youtube-live-url': 'youtubeLiveUrl',
+        'edit-instagram-url': 'instagramUrl'
+      };
+      Object.entries(fieldMap).forEach(([elId, configKey]) => {
+        const el = document.getElementById(elId);
+        if (!el || el.dataset.autosaveBound) return;
+        el.dataset.autosaveBound = 'true';
+        el.addEventListener('input', () => {
+          if (!isAdmin) return;
+          eventConfig[configKey] = el.value;
+          renderAllInvitationViews();
+          persistAllInvitationState();
+        });
+      });
+    }
+
+    function exportFullBackupJson() {
+      if (!isAdmin) return;
+      const backupPayload = {
+        version: "wisuda46-v1",
+        exportedAt: new Date().toISOString(),
+        eventConfig,
+        rundownData,
+        galleryData,
+        logoGalleryData,
+        dataWisudawan,
+        wishesData
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "backup-data-undangan-wisuda46.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importFullBackupJson(event) {
+      if (!isAdmin) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        if (parsed.eventConfig) eventConfig = { ...defaultEventConfig, ...parsed.eventConfig };
+        if (Array.isArray(parsed.rundownData)) rundownData = parsed.rundownData;
+        if (Array.isArray(parsed.galleryData)) galleryData = parsed.galleryData;
+        if (Array.isArray(parsed.logoGalleryData)) logoGalleryData = parsed.logoGalleryData;
+        if (Array.isArray(parsed.dataWisudawan)) dataWisudawan = parsed.dataWisudawan;
+        if (Array.isArray(parsed.wishesData)) wishesData = parsed.wishesData;
+
+        await persistAllInvitationState();
+        loadAdminEditorFields();
+        renderAllInvitationViews();
+        renderWisudawanCards();
+        renderWishes();
+        renderAdminLists();
+
+        const statusEl = document.getElementById('admin-save-status');
+        statusEl.textContent = "Backup JSON berhasil dipulihkan dan disimpan permanen!";
+        statusEl.classList.remove('hidden');
+        setTimeout(() => statusEl.classList.add('hidden'), 4000);
+      } catch (err) {
+        alert("File backup JSON tidak valid.");
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      const tabs = ['utama', 'acara', 'media', 'peserta'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`admin-tab-${t}`);
+        const pane = document.getElementById(`admin-pane-${t}`);
+        if (t === tabName) {
+          btn.className = 'px-4 py-2 rounded-xl bg-emeraldDark text-goldLight';
+          pane.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2 rounded-xl bg-ivoryWarm text-emeraldDark border border-gold/30 hover:bg-gold/15';
+          pane.classList.add('hidden');
+        }
+      });
+    }
+
+
+    function syncMusicPresetSelect(url) {
+      const sel = document.getElementById('edit-music-preset');
+      if (!sel) return;
+      const matched = Array.from(sel.options).some(opt => opt.value && opt.value === url);
+      sel.value = matched ? url : "";
+    }
+
+    function updateMusicInfoText(url) {
+      const infoEl = document.getElementById('admin-music-info');
+      if (!infoEl) return;
+      if (!url) {
+        infoEl.textContent = "Belum ada musik yang dipilih.";
+      } else if (url.startsWith("data:")) {
+        infoEl.textContent = `Musik aktif: ${eventConfig.musicName || 'File audio unggahan'} (tersimpan permanen).`;
+      } else if (url.startsWith("blob:")) {
+        infoEl.textContent = "Musik aktif: File audio unggahan.";
+      } else {
+        infoEl.textContent = `Musik aktif: ${url}`;
+      }
+    }
+
+    async function applyMusicSource(url, customName = "") {
+      const cleanUrl = (url || '').trim();
+      if (cleanUrl.startsWith('[Musik Unggahan')) return;
+      eventConfig.musicUrl = cleanUrl || DEFAULT_MUSIC_URL;
+      if (customName) eventConfig.musicName = customName;
+      else if (!cleanUrl.startsWith('data:')) eventConfig.musicName = "";
+
+      const audioEl = document.getElementById('bg-music');
+      const sourceEl = audioEl?.querySelector('source');
+      if (audioEl && sourceEl && sourceEl.src !== eventConfig.musicUrl) {
+        const wasPlaying = !audioEl.paused;
+        sourceEl.src = eventConfig.musicUrl;
+        audioEl.load();
+        if (wasPlaying) {
+          audioEl.play().catch(() => {});
+        }
+      }
+      syncMusicPresetSelect(eventConfig.musicUrl);
+      updateMusicInfoText(eventConfig.musicUrl);
+      await persistAllInvitationState();
+    }
+
+    async function selectMusicPreset(presetUrl) {
+      if (!isAdmin || !presetUrl) return;
+      const inputEl = document.getElementById('edit-music-url');
+      if (inputEl) inputEl.value = presetUrl;
+      await applyMusicSource(presetUrl);
+    }
+
+    async function handleMusicUpload(event) {
+      if (!isAdmin) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await fileToCompressedDataURL(file);
+      const inputEl = document.getElementById('edit-music-url');
+      if (inputEl) inputEl.value = `[Musik Unggahan: ${file.name}]`;
+      await applyMusicSource(dataUrl, file.name);
+    }
+
+    function previewAdminMusic() {
+      const audioEl = document.getElementById('bg-music');
+      const btn = document.getElementById('admin-music-preview-btn');
+      if (!audioEl) return;
+      const urlInput = document.getElementById('edit-music-url')?.value?.trim();
+      if (urlInput) applyMusicSource(urlInput);
+
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          isPlaying = true;
+          musicIcon.className = 'fa-solid fa-pause';
+          if (btn) btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Jeda Musik';
+        }).catch(() => {});
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+        musicIcon.className = 'fa-solid fa-play';
+        if (btn) btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Tes Putar Musik';
+      }
+    }
+
+    function renderAllInvitationViews() {
+      document.getElementById('view-nav-brand').textContent = eventConfig.orgName;
+      document.getElementById('view-cover-title').textContent = eventConfig.coverTitle;
+      document.getElementById('view-cover-org').textContent = eventConfig.orgName;
+      document.getElementById('view-footer-org').textContent = eventConfig.orgName;
+
+      document.getElementById('view-hero-badge').textContent = eventConfig.heroBadge;
+      document.getElementById('view-hero-title').textContent = eventConfig.heroTitle;
+      document.getElementById('view-hero-subtitle').textContent = eventConfig.heroSubtitle;
+      document.getElementById('view-hero-arabic').textContent = eventConfig.heroArabic;
+      document.getElementById('view-hero-quote').textContent = eventConfig.heroQuote;
+      const greetingEl = document.getElementById('view-hero-greeting');
+      if (greetingEl) greetingEl.textContent = eventConfig.heroGreeting || defaultEventConfig.heroGreeting;
+      const invitationEl = document.getElementById('view-hero-invitation');
+      if (invitationEl) invitationEl.textContent = eventConfig.heroInvitation || defaultEventConfig.heroInvitation;
+
+      document.getElementById('view-date-text').textContent = eventConfig.dateText;
+      document.getElementById('view-time-text').textContent = eventConfig.timeText;
+      document.getElementById('view-dresscode').textContent = eventConfig.dresscode;
+      document.getElementById('view-venue-name').textContent = eventConfig.venueName;
+      document.getElementById('view-venue-address').textContent = eventConfig.venueAddress;
+      document.getElementById('view-maps-url').href = eventConfig.mapsUrl;
+
+      const ytBtn = document.getElementById('view-youtube-live-url');
+      const ytVal = (eventConfig.youtubeLiveUrl || "").trim();
+      if (ytBtn) {
+        if (ytVal) {
+          ytBtn.href = /^https?:\/\//i.test(ytVal) ? ytVal : `https://${ytVal}`;
+          ytBtn.classList.remove('hidden');
+          ytBtn.classList.add('inline-flex');
+        } else {
+          ytBtn.classList.add('hidden');
+          ytBtn.classList.remove('inline-flex');
+        }
+      }
+
+      const igBtn = document.getElementById('view-instagram-url');
+      const igVal = (eventConfig.instagramUrl || "").trim();
+      if (igBtn) {
+        if (igVal) {
+          const cleanIg = igVal.replace(/^@/, '');
+          igBtn.href = /^https?:\/\//i.test(cleanIg)
+            ? cleanIg
+            : `https://www.instagram.com/${cleanIg.replace(/^instagram\.com\//i, '')}`;
+          igBtn.classList.remove('hidden');
+          igBtn.classList.add('inline-flex');
+        } else {
+          igBtn.classList.add('hidden');
+          igBtn.classList.remove('inline-flex');
+        }
+      }
+
+      const audioEl = document.getElementById('bg-music');
+      if (eventConfig.musicUrl && audioEl.querySelector('source').src !== eventConfig.musicUrl) {
+        audioEl.querySelector('source').src = eventConfig.musicUrl;
+        audioEl.load();
+      }
+
+      renderLogoView();
+      renderRundownView();
+      renderGalleryView();
+    }
+
+    function renderLogoView() {
+      const navImg = document.getElementById('view-nav-logo-img');
+      const navIcon = document.getElementById('view-nav-logo-icon');
+      const coverBox = document.getElementById('view-cover-logo-box');
+      const coverImg = document.getElementById('view-cover-logo-img');
+      const heroBox = document.getElementById('view-hero-logo-box');
+      const heroImg = document.getElementById('view-hero-logo-img');
+
+      const activeLogo = (eventConfig.logoUrl || '').trim();
+      if (activeLogo) {
+        if (navImg) { navImg.src = activeLogo; navImg.classList.remove('hidden'); }
+        if (navIcon) navIcon.classList.add('hidden');
+        if (coverImg) coverImg.src = activeLogo;
+        if (coverBox) coverBox.classList.remove('hidden');
+        if (heroImg) heroImg.src = activeLogo;
+        if (heroBox) heroBox.classList.remove('hidden');
+      } else {
+        if (navImg) { navImg.src = ''; navImg.classList.add('hidden'); }
+        if (navIcon) navIcon.classList.remove('hidden');
+        if (coverImg) coverImg.src = '';
+        if (coverBox) coverBox.classList.add('hidden');
+        if (heroImg) heroImg.src = '';
+        if (heroBox) heroBox.classList.add('hidden');
+      }
+    }
+
+    function renderRundownView() {
+      const container = document.getElementById('rundown-list');
+      if (!rundownData.length) {
+        container.innerHTML = `<p class="text-xs text-inkMuted text-center py-4">Belum ada rangkaian acara yang ditambahkan.</p>`;
+        return;
+      }
+      container.innerHTML = rundownData.map((item, idx) => {
+        const borderClass = idx < rundownData.length - 1 ? 'pb-4 border-b border-gold/20' : '';
+        const tanggalBadge = item.tanggal
+          ? `<p class="text-[11px] font-semibold text-goldDark/90 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(item.tanggal)}</p>`
+          : '';
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 ${borderClass}">
+            <div class="w-40 shrink-0">
+              <span class="text-sm font-bold text-goldDark block">${escapeHtml(item.waktu)}</span>
+              ${tanggalBadge}
+            </div>
+            <div>
+              <h5 class="font-semibold text-emeraldDark">${escapeHtml(item.judul)}</h5>
+              <p class="text-xs text-inkMuted">${escapeHtml(item.deskripsi)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGalleryView() {
+      const grid = document.getElementById('gallery-grid');
+      if (!galleryData.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-gold/25 text-xs text-inkMuted">Belum ada foto atau video galeri.</div>`;
+        return;
+      }
+      grid.innerHTML = galleryData.map(item => {
+        if (item.type === 'video') {
+          return `
+            <div class="group relative rounded-2xl overflow-hidden shadow-luxury ornament-border bg-emeraldDark aspect-[4/3] flex flex-col">
+              <video src="${escapeHtml(item.src)}" controls class="w-full h-full object-cover"></video>
+              <div class="bg-emeraldDark/90 px-3 py-2 text-[11px] text-ivory truncate">${escapeHtml(item.caption || 'Video Dokumentasi')}</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="group relative rounded-2xl overflow-hidden shadow-luxury ornament-border bg-emeraldDark aspect-[4/3]">
+            <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-emeraldDark/85 via-transparent to-transparent flex items-end p-4">
+              <p class="text-xs text-ivory font-medium">${escapeHtml(item.caption)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadAdminEditorFields() {
+      document.getElementById('edit-org-name').value = eventConfig.orgName;
+      document.getElementById('edit-cover-title').value = eventConfig.coverTitle;
+      document.getElementById('edit-hero-badge').value = eventConfig.heroBadge;
+      document.getElementById('edit-hero-title').value = eventConfig.heroTitle;
+      document.getElementById('edit-hero-subtitle').value = eventConfig.heroSubtitle;
+      document.getElementById('edit-hero-arabic').value = eventConfig.heroArabic;
+      document.getElementById('edit-hero-quote').value = eventConfig.heroQuote;
+      if (document.getElementById('edit-hero-greeting')) {
+        document.getElementById('edit-hero-greeting').value = eventConfig.heroGreeting || defaultEventConfig.heroGreeting;
+      }
+      if (document.getElementById('edit-hero-invitation')) {
+        document.getElementById('edit-hero-invitation').value = eventConfig.heroInvitation || defaultEventConfig.heroInvitation;
+      }
+      document.getElementById('edit-countdown-target').value = eventConfig.countdownTarget || "2026-12-27T08:00";
+      const activeMusic = eventConfig.musicUrl || DEFAULT_MUSIC_URL;
+      document.getElementById('edit-music-url').value = activeMusic.startsWith("data:")
+        ? `[Musik Unggahan: ${eventConfig.musicName || 'Tersimpan Permanen'}]`
+        : activeMusic;
+      syncMusicPresetSelect(activeMusic);
+      updateMusicInfoText(activeMusic);
+      document.getElementById('edit-gas-url').value = eventConfig.gasUrl || "";
+
+      document.getElementById('edit-date-text').value = eventConfig.dateText;
+      document.getElementById('edit-time-text').value = eventConfig.timeText;
+      document.getElementById('edit-dresscode').value = eventConfig.dresscode;
+      document.getElementById('edit-venue-name').value = eventConfig.venueName;
+      document.getElementById('edit-venue-address').value = eventConfig.venueAddress;
+      document.getElementById('edit-maps-url').value = eventConfig.mapsUrl;
+      if (document.getElementById('edit-youtube-live-url')) {
+        document.getElementById('edit-youtube-live-url').value = eventConfig.youtubeLiveUrl || "";
+      }
+      if (document.getElementById('edit-instagram-url')) {
+        document.getElementById('edit-instagram-url').value = eventConfig.instagramUrl || "";
+      }
+
+      const logoInput = document.getElementById('edit-logo-url');
+      if (logoInput) {
+        logoInput.value = (eventConfig.logoUrl || "").startsWith("data:")
+          ? "[Logo Unggahan Tersimpan Permanen]"
+          : (eventConfig.logoUrl || "");
+      }
+      renderAdminRundownEditor();
+      renderAdminGalleryEditor();
+      renderAdminLogoGallery();
+      bindAutoSaveConfigInputs();
+    }
+
+    async function updateRundownField(index, field, value) {
+      if (!isAdmin || !rundownData[index]) return;
+      rundownData[index][field] = value;
+      await persistAllInvitationState();
+      renderRundownView();
+    }
+
+    function renderAdminRundownEditor() {
+      const list = document.getElementById('admin-rundown-list');
+      const defaultDate = eventConfig.dateText || "Ahad, 27 Desember 2026";
+      list.innerHTML = rundownData.map((r, i) => `
+        <div class="grid sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-gold/25 items-center">
+          <input type="text" value="${escapeHtml(r.tanggal || defaultDate)}" oninput="updateRundownField(${i}, 'tanggal', this.value)" placeholder="Hari & Tanggal (cth: Ahad, 27 Des 2026)" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory">
+          <input type="text" value="${escapeHtml(r.waktu)}" oninput="updateRundownField(${i}, 'waktu', this.value)" placeholder="Jam (cth: 08.00 – 09.00 WIB)" class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory">
+          <input type="text" value="${escapeHtml(r.judul)}" oninput="updateRundownField(${i}, 'judul', this.value)" placeholder="Nama Agenda / Menu" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory">
+          <input type="text" value="${escapeHtml(r.deskripsi)}" oninput="updateRundownField(${i}, 'deskripsi', this.value)" placeholder="Keterangan" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory">
+          <button type="button" onclick="removeRundownRow(${i})" class="sm:col-span-1 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-bold" title="Hapus agenda">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function addRundownRow() {
+      if (!isAdmin) return;
+      const prevRow = rundownData[rundownData.length - 1];
+      const defaultTanggal = (prevRow && prevRow.tanggal) || eventConfig.dateText || "Ahad, 27 Desember 2026";
+      rundownData.push({
+        tanggal: defaultTanggal,
+        waktu: "12.00 – 12.30 WIB",
+        judul: "Agenda Baru",
+        deskripsi: "Keterangan rangkaian acara."
+      });
+      await persistAllInvitationState();
+      renderAdminRundownEditor();
+      renderRundownView();
+    }
+
+    async function removeRundownRow(index) {
+      if (!isAdmin) return;
+      rundownData.splice(index, 1);
+      await persistAllInvitationState();
+      renderAdminRundownEditor();
+      renderRundownView();
+    }
+
+    function renderAdminGalleryEditor() {
+      const list = document.getElementById('admin-gallery-list');
+      list.innerHTML = galleryData.map((g, i) => {
+        const previewHtml = g.type === 'video'
+          ? `<video src="${escapeHtml(g.src)}" class="w-full h-full object-cover"></video>`
+          : `<img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover">`;
+        return `
+          <div class="bg-white p-3 rounded-xl border border-gold/25 space-y-2.5">
+            <div class="h-28 rounded-lg overflow-hidden bg-emeraldDark/10 border border-gold/20">
+              ${previewHtml}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <select onchange="galleryData[${i}].type = this.value; persistGalleryAndLogos(); renderAdminGalleryEditor(); renderGalleryView();" class="px-2 py-1 rounded-lg border border-gold/40 bg-ivory font-semibold">
+                <option value="image" ${g.type === 'image' ? 'selected' : ''}>Foto</option>
+                <option value="video" ${g.type === 'video' ? 'selected' : ''}>Video</option>
+              </select>
+              <div class="flex items-center gap-1.5">
+                <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-semibold hover:bg-amber-200">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i>Ganti File
+                  <input type="file" accept="${g.type === 'video' ? 'video/*' : 'image/*'}" class="hidden" onchange="replaceGalleryItemFile(event, ${i})">
+                </label>
+                <button type="button" onclick="removeGalleryItem(${i})" class="text-red-600 hover:text-red-800 font-bold px-2 py-1">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <input type="text" value="${escapeHtml(g.caption)}" onchange="galleryData[${i}].caption = this.value; persistGalleryAndLogos(); renderGalleryView();" placeholder="Judul / Keterangan" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory">
+            <input type="text" value="${escapeHtml(g.src.startsWith('data:') ? '[Foto Tersimpan Permanen]' : g.src)}" onchange="if(!this.value.startsWith('[Foto')){ galleryData[${i}].src = this.value; persistGalleryAndLogos(); renderAdminGalleryEditor(); renderGalleryView(); }" placeholder="URL Gambar / Video" class="w-full px-2.5 py-1.5 rounded-lg border border-gold/40 bg-ivory text-[11px]">
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function replaceGalleryItemFile(event, index) {
+      if (!isAdmin) return;
+      const file = event.target.files?.[0];
+      if (!file || !galleryData[index]) return;
+      const persistentDataUrl = await fileToCompressedDataURL(file, 1200, 0.82);
+      galleryData[index].src = persistentDataUrl;
+      if (!galleryData[index].caption) {
+        galleryData[index].caption = file.name.replace(/\.[^/.]+$/, "");
+      }
+      await persistGalleryAndLogos();
+      renderAdminGalleryEditor();
+      renderGalleryView();
+    }
+
+    function renderAdminLogoGallery() {
+      const container = document.getElementById('admin-logo-gallery');
+      if (!container) return;
+      const currentLogo = (eventConfig.logoUrl || '').trim();
+
+      container.innerHTML = logoGalleryData.map((logo, idx) => {
+        const isSelected = currentLogo && currentLogo === logo.src;
+        return `
+          <div class="p-3 rounded-xl border ${isSelected ? 'border-emeraldDark bg-emerald-50/70 ring-2 ring-emeraldDark/30' : 'border-gold/25 bg-white'} flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <img src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.name)}" class="w-12 h-12 rounded-xl object-cover border border-gold/30 shrink-0">
+              <div class="min-w-0">
+                <p class="font-bold text-emeraldDark truncate">${escapeHtml(logo.name)}</p>
+                <p class="text-[11px] text-inkMuted">${isSelected ? 'Sedang Digunakan' : 'Klik pakai untuk aktifkan'}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="selectLogoFromGallery(${idx})" class="flex-1 py-1.5 px-2.5 rounded-lg ${isSelected ? 'bg-emeraldDark text-goldLight' : 'bg-ivoryWarm text-emeraldDark hover:bg-gold/20'} font-bold">
+                ${isSelected ? 'Aktif' : 'Pakai Logo'}
+              </button>
+              <button type="button" onclick="deleteLogoFromGallery(${idx})" class="py-1.5 px-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-bold" title="Hapus dari koleksi logo">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function selectLogoFromGallery(index) {
+      if (!isAdmin || !logoGalleryData[index]) return;
+      eventConfig.logoUrl = logoGalleryData[index].src;
+      const inputEl = document.getElementById('edit-logo-url');
+      if (inputEl) inputEl.value = eventConfig.logoUrl.startsWith('data:') ? '[Logo Unggahan Tersimpan Permanen]' : eventConfig.logoUrl;
+      await persistGalleryAndLogos();
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function previewCustomLogoUrl(val) {
+      if (!isAdmin) return;
+      const cleanVal = (val || '').trim();
+      if (cleanVal.startsWith('[Logo Unggahan')) return;
+      eventConfig.logoUrl = cleanVal;
+      await persistGalleryAndLogos();
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function useDefaultLogoIcon() {
+      if (!isAdmin) return;
+      eventConfig.logoUrl = "";
+      const inputEl = document.getElementById('edit-logo-url');
+      if (inputEl) inputEl.value = "";
+      await persistGalleryAndLogos();
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function handleLogoUpload(event) {
+      if (!isAdmin) return;
+      const files = event.target.files;
+      if (!files || !files.length) return;
+      let idx = 0;
+      for (const file of Array.from(files)) {
+        const url = await fileToCompressedDataURL(file, 600, 0.85);
+        const label = file.name.replace(/\.[^/.]+$/, "") || "Logo Unggahan";
+        logoGalleryData.unshift({ id: `logo-up-${Date.now()}-${idx}`, name: label, src: url });
+        if (idx === 0) eventConfig.logoUrl = url;
+        idx++;
+      }
+      await persistGalleryAndLogos();
+      const inputEl = document.getElementById('edit-logo-url');
+      if (inputEl) inputEl.value = '[Logo Unggahan Tersimpan Permanen]';
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function addLogoByUrl() {
+      if (!isAdmin) return;
+      const nameInput = document.getElementById('new-logo-name');
+      const srcInput = document.getElementById('new-logo-src');
+      const srcVal = (srcInput?.value || '').trim();
+      if (!srcVal) return;
+      const nameVal = (nameInput?.value || '').trim() || "Logo Tambahan";
+      logoGalleryData.unshift({ id: `logo-url-${Date.now()}`, name: nameVal, src: srcVal });
+      eventConfig.logoUrl = srcVal;
+      const editLogoEl = document.getElementById('edit-logo-url');
+      if (editLogoEl) editLogoEl.value = srcVal;
+      nameInput.value = "";
+      srcInput.value = "";
+      await persistGalleryAndLogos();
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function deleteLogoFromGallery(index) {
+      if (!isAdmin || !logoGalleryData[index]) return;
+      const removed = logoGalleryData[index];
+      logoGalleryData.splice(index, 1);
+      if (eventConfig.logoUrl === removed.src) {
+        eventConfig.logoUrl = "";
+        const editLogoEl = document.getElementById('edit-logo-url');
+        if (editLogoEl) editLogoEl.value = "";
+      }
+      await persistGalleryAndLogos();
+      renderLogoView();
+      renderAdminLogoGallery();
+    }
+
+    async function addGalleryUrlRow() {
+      if (!isAdmin) return;
+      galleryData.unshift({
+        type: "image",
+        src: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80",
+        caption: "Dokumentasi Kegiatan Baru"
+      });
+      await persistGalleryAndLogos();
+      renderAdminGalleryEditor();
+      renderGalleryView();
+    }
+
+    async function removeGalleryItem(index) {
+      if (!isAdmin) return;
+      galleryData.splice(index, 1);
+      await persistGalleryAndLogos();
+      renderAdminGalleryEditor();
+      renderGalleryView();
+    }
+
+    async function saveAllAdminData() {
+      if (!isAdmin) return;
+      const rawLogoVal = (document.getElementById('edit-logo-url')?.value ?? "").trim();
+      const resolvedLogoUrl = rawLogoVal.startsWith("[Logo Unggahan")
+        ? (eventConfig.logoUrl || "")
+        : rawLogoVal;
+      eventConfig = {
+        ...eventConfig,
+        logoUrl: resolvedLogoUrl,
+        orgName: document.getElementById('edit-org-name').value.trim() || defaultEventConfig.orgName,
+        coverTitle: document.getElementById('edit-cover-title').value.trim() || defaultEventConfig.coverTitle,
+        heroBadge: document.getElementById('edit-hero-badge').value.trim() || defaultEventConfig.heroBadge,
+        heroTitle: document.getElementById('edit-hero-title').value.trim() || defaultEventConfig.heroTitle,
+        heroSubtitle: document.getElementById('edit-hero-subtitle').value.trim() || defaultEventConfig.heroSubtitle,
+        heroArabic: document.getElementById('edit-hero-arabic').value.trim() || defaultEventConfig.heroArabic,
+        heroQuote: document.getElementById('edit-hero-quote').value.trim() || defaultEventConfig.heroQuote,
+        heroGreeting: (document.getElementById('edit-hero-greeting')?.value ?? "").trim() || defaultEventConfig.heroGreeting,
+        heroInvitation: (document.getElementById('edit-hero-invitation')?.value ?? "").trim() || defaultEventConfig.heroInvitation,
+        countdownTarget: document.getElementById('edit-countdown-target').value || defaultEventConfig.countdownTarget,
+        musicUrl: (document.getElementById('edit-music-url').value.trim().startsWith('[Musik Unggahan')
+          ? (eventConfig.musicUrl || DEFAULT_MUSIC_URL)
+          : (document.getElementById('edit-music-url').value.trim() || DEFAULT_MUSIC_URL)),
+        gasUrl: document.getElementById('edit-gas-url').value.trim() || DEFAULT_GAS_URL,
+        dateText: document.getElementById('edit-date-text').value.trim() || defaultEventConfig.dateText,
+        timeText: document.getElementById('edit-time-text').value.trim() || defaultEventConfig.timeText,
+        dresscode: document.getElementById('edit-dresscode').value.trim() || defaultEventConfig.dresscode,
+        venueName: document.getElementById('edit-venue-name').value.trim() || defaultEventConfig.venueName,
+        venueAddress: document.getElementById('edit-venue-address').value.trim() || defaultEventConfig.venueAddress,
+        mapsUrl: document.getElementById('edit-maps-url').value.trim() || defaultEventConfig.mapsUrl,
+        youtubeLiveUrl: (document.getElementById('edit-youtube-live-url')?.value ?? "").trim(),
+        instagramUrl: (document.getElementById('edit-instagram-url')?.value ?? "").trim()
+      };
+
+      await persistGalleryAndLogos();
+      localStorage.setItem('wisuda46_rundown', JSON.stringify(rundownData));
+      persistAllInvitationState();
+      persistAllInvitationState();
+
+      renderAllInvitationViews();
+      renderWisudawanCards();
+      renderWishes();
+
+      const statusEl = document.getElementById('admin-save-status');
+      statusEl.textContent = "Semua data undangan berhasil disimpan dan diperbarui secara langsung!";
+      statusEl.classList.remove('hidden');
+      setTimeout(() => statusEl.classList.add('hidden'), 4000);
+    }
+
+    async function resetAllInvitationData() {
+      if (!isAdmin) return;
+      if (!confirm("Kembalikan seluruh data undangan, rundown, galeri, dan wisudawan ke pengaturan awal?")) return;
+      localStorage.removeItem('wisuda46_event_config');
+      localStorage.removeItem('wisuda46_rundown');
+      localStorage.removeItem('wisuda46_gallery');
+      localStorage.removeItem('wisuda46_logo_gallery');
+      localStorage.removeItem('wisuda46_wisudawan');
+      localStorage.removeItem('wisuda46_wishes');
+
+      eventConfig = { ...defaultEventConfig };
+      rundownData = [...defaultRundown];
+      galleryData = [...defaultGallery];
+      logoGalleryData = [...defaultLogos];
+      dataWisudawan = [...defaultWisudawan];
+      wishesData = [...defaultWishes];
+      await persistGalleryAndLogos();
+
+      loadAdminEditorFields();
+      renderAllInvitationViews();
+      renderWisudawanCards();
+      renderWishes();
+      renderAdminLists();
+    }
+
+    // =========================================================================
+    // 3. COVER, AUDIO, COUNTDOWN & KALENDER
+    // =========================================================================
+    const bgMusic = document.getElementById('bg-music');
+    const musicIcon = document.getElementById('music-icon');
+    let isPlaying = false;
+
+    function openInvitation() {
+      const cover = document.getElementById('cover-modal');
+      cover.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => cover.classList.add('hidden'), 700);
+
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.className = 'fa-solid fa-pause';
+      }).catch(() => {
+        isPlaying = false;
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.className = 'fa-solid fa-play';
+      } else {
+        bgMusic.play();
+        musicIcon.className = 'fa-solid fa-pause';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    setInterval(() => {
+      const targetStr = eventConfig.countdownTarget || '2026-12-27T08:00';
+      const eventTime = new Date(`${targetStr}:00+07:00`).getTime();
+      if (isNaN(eventTime)) return;
+      const now = new Date().getTime();
+      const distance = eventTime - now;
+      if (distance < 0) return;
+
+      document.getElementById('cd-days').textContent = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    function addToCalendar() {
+      const title = encodeURIComponent(`${eventConfig.coverTitle} ${eventConfig.orgName}`);
+      const details = encodeURIComponent(`Undangan Resmi ${eventConfig.coverTitle} ${eventConfig.orgName}.`);
+      const location = encodeURIComponent(`${eventConfig.venueName}, ${eventConfig.venueAddress}`);
+      const dates = "20261227T010000Z/20261227T050000Z";
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`, '_blank');
+    }
+
+    // =========================================================================
+    // 4. GALERI UPLOAD (KHUSUS ADMIN)
+    // =========================================================================
+    async function handleGalleryUpload(event, type) {
+      if (!isAdmin) return;
+      const files = event.target.files;
+      if (!files || !files.length) return;
+
+      for (const file of Array.from(files)) {
+        const fileUrl = await fileToCompressedDataURL(file, 1200, 0.82);
+        galleryData.unshift({
+          type,
+          src: fileUrl,
+          caption: file.name.replace(/\.[^/.]+$/, "")
+        });
+      }
+
+      await persistGalleryAndLogos();
+      renderGalleryView();
+      renderAdminGalleryEditor();
+    }
+
+    // =========================================================================
+    // 5. DATA WISUDAWAN
+    // =========================================================================
+    const defaultWisudawan = [
+      { nama: 'Nasriyatun Illahiyah Binti Indaman', asal: 'Lampung', kategori: '30 Juz', predikat: 'Mumtaz', hafalan: '30 Juz' },
+      { nama: 'Annie Uswah Fadhilah Binti Agus Aliudin', asal: 'Pemalang', kategori: '30 Juz', predikat: 'Mumtaz', hafalan: '30 Juz' },
+      { nama: 'Muthia Rahma Zain Binti H. M. Agus Santoso', asal: 'Lampung', kategori: '30 Juz', predikat: 'Mumtaz', hafalan: '30 Juz' },
+      { nama: 'Vinanda Desti Maftuhah Binti Ngasman', asal: 'Kendal', kategori: '30 Juz', predikat: 'Mumtaz', hafalan: '30 Juz' },
+      { nama: 'Muhammad Fathan Al-Farizi Bin Ahmad', asal: 'Wonosobo', kategori: 'Mutqin', predikat: 'Mumtaz', hafalan: '30 Juz Mutqin' },
+      { nama: 'Aisyah Humaira Zahra Binti Sulaiman', asal: 'Banjarnegara', kategori: '30 Juz', predikat: 'Mumtaz', hafalan: '30 Juz' },
+      { nama: 'Abdullah Azzam Ramadhan Bin Yusuf', asal: 'Temanggung', kategori: 'Mutqin', predikat: 'Mumtaz', hafalan: '30 Juz Mutqin' },
+      { nama: 'Fatimah Az-Zahra Binti Ibrahim', asal: 'Magelang', kategori: 'Mutqin', predikat: 'Mumtaz', hafalan: '30 Juz Mutqin' }
+    ];
+
+    let dataWisudawan = safeReadLocalJSON('wisuda46_wisudawan', defaultWisudawan);
+    let activeWisudawanFilter = 'semua';
+
+    function updateWisudawanStats() {
+      const count30 = dataWisudawan.filter(w => {
+        const kat = (w.kategori || w.hafalan || '').toLowerCase();
+        return kat.includes('30') && !kat.includes('mutqin');
+      }).length;
+      const countMutqin = dataWisudawan.filter(w => (w.kategori || w.hafalan || '').toLowerCase().includes('mutqin')).length;
+
+      document.getElementById('stat-30-juz').textContent = count30;
+      document.getElementById('stat-mutqin').textContent = countMutqin;
+      document.getElementById('count-semua').textContent = dataWisudawan.length;
+    }
+
+    function setWisudawanFilter(filterType) {
+      activeWisudawanFilter = filterType;
+      const buttons = {
+        'semua': document.getElementById('filter-btn-semua'),
+        '30 Juz': document.getElementById('filter-btn-30juz'),
+        'Mutqin': document.getElementById('filter-btn-mutqin')
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        if (key === filterType) {
+          btn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-emeraldDark text-white transition-colors';
+        } else {
+          btn.className = 'px-4 py-2.5 rounded-xl text-xs font-semibold bg-ivoryWarm text-emeraldDark hover:bg-gold/20 transition-colors';
+        }
+      });
+
+      renderWisudawanCards();
+    }
+
+    function renderWisudawanCards() {
+      updateWisudawanStats();
+      const grid = document.getElementById('wisudawan-cards-grid');
+      const query = (document.getElementById('search-wisudawan')?.value || '').toLowerCase().trim();
+
+      const filtered = dataWisudawan
+        .map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter(w => {
+          const kat = (w.kategori || w.hafalan || '').toLowerCase();
+          const matchFilter =
+            activeWisudawanFilter === 'semua' ||
+            (activeWisudawanFilter === '30 Juz' && kat.includes('30') && !kat.includes('mutqin')) ||
+            (activeWisudawanFilter === 'Mutqin' && kat.includes('mutqin'));
+
+          const matchQuery =
+            !query ||
+            (w.nama || '').toLowerCase().includes(query) ||
+            (w.asal || '').toLowerCase().includes(query) ||
+            (w.hafalan || '').toLowerCase().includes(query) ||
+            (w.predikat || '').toLowerCase().includes(query);
+
+          return matchFilter && matchQuery;
+        });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-gold/25 shadow-card">
+            <p class="text-sm text-inkMuted">Tidak ada data wisudawan yang sesuai dengan filter atau pencarian.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const badgeLabel = item.kategori || item.hafalan || '30 Juz';
+        const predikatLabel = item.predikat || 'Mumtaz';
+        return `
+          <div class="bg-white rounded-2xl p-6 shadow-card border border-gold/25 flex flex-col justify-between hover:border-goldDark/60 transition-all">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-emeraldDark text-goldLight text-[11px] font-bold mb-4">
+                ${escapeHtml(badgeLabel)}
+              </span>
+              <h4 class="font-serifDisplay text-[22px] font-bold text-emeraldDark leading-snug mb-3.5">
+                ${escapeHtml(item.nama)}
+              </h4>
+              <div class="space-y-1.5 text-xs text-inkMuted mb-6">
+                <p class="flex items-center gap-2">
+                  <i class="fa-solid fa-location-dot text-goldDark w-3.5 text-center"></i>
+                  <span>${escapeHtml(item.asal)}</span>
+                </p>
+                <p class="flex items-center gap-2">
+                  <i class="fa-solid fa-award text-goldDark w-3.5 text-center"></i>
+                  <span>${escapeHtml(predikatLabel)}</span>
+                </p>
+              </div>
+            </div>
+            <button onclick="openDetailModal(${item.originalIndex})" class="w-full py-2.5 px-3 rounded-xl bg-ivoryWarm hover:bg-gold/20 text-emeraldDark text-xs font-bold transition-colors">
+              Lihat Detail Capaian
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      if (isAdmin) renderAdminLists();
+    }
+
+    function addWisudawanManual(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const nama = document.getElementById('new-w-nama').value.trim();
+      const asal = document.getElementById('new-w-asal').value.trim();
+      const kategori = document.getElementById('new-w-kategori').value;
+      const predikat = document.getElementById('new-w-predikat').value.trim() || 'Mumtaz';
+      if (!nama || !asal) return;
+
+      dataWisudawan.unshift({
+        nama,
+        asal,
+        kategori,
+        predikat,
+        hafalan: kategori === 'Mutqin' ? '30 Juz Mutqin' : '30 Juz'
+      });
+
+      persistAllInvitationState();
+      document.getElementById('new-w-nama').value = '';
+      document.getElementById('new-w-asal').value = '';
+      renderWisudawanCards();
+    }
+
+    function editWisudawanInline(index) {
+      if (!isAdmin) return;
+      const item = dataWisudawan[index];
+      if (!item) return;
+      const namaBaru = prompt("Edit Nama Lengkap Peserta:", item.nama);
+      if (namaBaru === null) return;
+      const asalBaru = prompt("Edit Asal Daerah:", item.asal);
+      if (asalBaru === null) return;
+      const katBaru = prompt("Edit Kategori (30 Juz / Mutqin):", item.kategori || '30 Juz');
+      if (katBaru === null) return;
+      const predBaru = prompt("Edit Predikat:", item.predikat || 'Mumtaz');
+      if (predBaru === null) return;
+
+      dataWisudawan[index] = {
+        ...item,
+        nama: namaBaru.trim() || item.nama,
+        asal: asalBaru.trim() || item.asal,
+        kategori: katBaru.trim() || item.kategori,
+        predikat: predBaru.trim() || item.predikat,
+        hafalan: katBaru.trim() || item.hafalan
+      };
+
+      persistAllInvitationState();
+      renderWisudawanCards();
+    }
+
+    function deleteWisudawanSingle(index) {
+      if (!isAdmin) return;
+      if (!confirm("Hapus data peserta ini?")) return;
+      dataWisudawan.splice(index, 1);
+      persistAllInvitationState();
+      renderWisudawanCards();
+    }
+
+    function openDetailModal(index) {
+      const item = dataWisudawan[index];
+      if (!item) return;
+      document.getElementById('modal-peserta-badge').textContent = item.kategori || item.hafalan || '30 Juz';
+      document.getElementById('modal-peserta-nama').textContent = item.nama;
+      document.getElementById('modal-peserta-asal').textContent = item.asal;
+      document.getElementById('modal-peserta-predikat').textContent = item.predikat || 'Mumtaz';
+      document.getElementById('modal-peserta-hafalan').textContent = item.hafalan || '30 Juz';
+
+      const modal = document.getElementById('detail-peserta-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-peserta-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleExcelUpload(event) {
+      if (!isAdmin) return;
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet);
+
+        if (rows.length > 0) {
+          dataWisudawan = rows.map(row => {
+            const hafalanVal = row['Hafalan'] || row['Capaian Hafalan'] || row['Kategori'] || Object.values(row)[2] || '30 Juz';
+            const kategoriVal = row['Kategori'] || (String(hafalanVal).toLowerCase().includes('mutqin') ? 'Mutqin' : '30 Juz');
+            return {
+              nama: row['Nama'] || row['Nama Lengkap'] || Object.values(row)[0] || '-',
+              asal: row['Asal'] || row['Asal Daerah'] || Object.values(row)[1] || '-',
+              kategori: kategoriVal,
+              predikat: row['Predikat'] || Object.values(row)[3] || 'Mumtaz',
+              hafalan: hafalanVal
+            };
+          });
+          persistAllInvitationState();
+          renderWisudawanCards();
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function exportWisudawanExcel() {
+      if (!isAdmin) return;
+      const exportRows = dataWisudawan.map((w, i) => ({
+        'No': i + 1,
+        'Nama Lengkap': w.nama,
+        'Asal Daerah': w.asal,
+        'Kategori': w.kategori || w.hafalan,
+        'Predikat': w.predikat || 'Mumtaz',
+        'Capaian Hafalan': w.hafalan
+      }));
+      const worksheet = XLSX.utils.json_to_sheet(exportRows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, "Wisudawan");
+      XLSX.writeFile(workbook, "Data-Wisudawan-Miftahul-Huda.xlsx");
+    }
+
+    function clearAllWisudawan() {
+      if (!isAdmin) return;
+      if (confirm("Yakin ingin menghapus seluruh data wisudawan yang tampil?")) {
+        dataWisudawan = [];
+        persistAllInvitationState();
+        renderWisudawanCards();
+      }
+    }
+
+    // =========================================================================
+    // 6. RSVP & UCAPAN DOA
+    // =========================================================================
+    const defaultWishes = [
+      {
+        name: 'Ustadz Ahmad Fauzi',
+        status: 'Hadir',
+        guests: '2 Orang',
+        message: 'Barakallahu fiikum untuk seluruh wisudawan dan wisudawati. Semoga hafalannya mutqin dan menjadi syafaat bagi kedua orang tua di akhirat kelak.'
+      }
+    ];
+
+    let wishesData = safeReadLocalJSON('wisuda46_wishes', defaultWishes);
+
+    function renderWishes() {
+      const listEl = document.getElementById('wishes-list');
+      document.getElementById('wishes-count').textContent = `${wishesData.length} Ucapan`;
+
+      listEl.innerHTML = wishesData.map(w => {
+        const badgeClass = w.status === 'Hadir'
+          ? 'bg-emerald-100 text-emeraldDark'
+          : 'bg-amber-100 text-goldDark';
+        return `
+          <div class="p-4 rounded-2xl bg-ivoryWarm/80 border border-gold/25">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-sm text-emeraldDark">${escapeHtml(w.name)}</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full ${badgeClass} font-medium">${escapeHtml(w.status)} (${escapeHtml(w.guests)})</span>
+            </div>
+            <p class="text-xs sm:text-sm text-inkMuted">${escapeHtml(w.message)}</p>
+          </div>
+        `;
+      }).join('');
+
+      if (isAdmin) renderAdminLists();
+    }
+
+    function deleteWishSingle(index) {
+      if (!isAdmin) return;
+      if (!confirm("Hapus ucapan tamu ini?")) return;
+      wishesData.splice(index, 1);
+      persistAllInvitationState();
+      renderWishes();
+    }
+
+    function renderAdminLists() {
+      document.getElementById('admin-peserta-total').textContent = dataWisudawan.length;
+      const pList = document.getElementById('admin-peserta-list');
+      if (!dataWisudawan.length) {
+        pList.innerHTML = `<p class="p-3 text-inkMuted">Belum ada data wisudawan.</p>`;
+      } else {
+        pList.innerHTML = dataWisudawan.map((w, i) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2">
+            <div class="truncate">
+              <span class="font-bold text-emeraldDark">${escapeHtml(w.nama)}</span>
+              <span class="text-inkMuted"> • ${escapeHtml(w.asal)} (${escapeHtml(w.kategori || '30 Juz')})</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editWisudawanInline(${i})" class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-semibold hover:bg-amber-200">Edit</button>
+              <button type="button" onclick="deleteWisudawanSingle(${i})" class="px-2.5 py-1 rounded bg-red-50 text-red-700 font-semibold hover:bg-red-100">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const wList = document.getElementById('admin-wishes-list');
+      if (!wishesData.length) {
+        wList.innerHTML = `<p class="text-inkMuted">Belum ada ucapan tamu.</p>`;
+      } else {
+        wList.innerHTML = wishesData.map((w, i) => `
+          <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-gold/25">
+            <div class="truncate">
+              <span class="font-bold text-emeraldDark">${escapeHtml(w.name)}</span>
+              <span class="text-inkMuted"> [${escapeHtml(w.status)}]: "${escapeHtml(w.message)}"</span>
+            </div>
+            <button type="button" onclick="deleteWishSingle(${i})" class="px-2.5 py-1 rounded bg-red-50 text-red-700 font-semibold hover:bg-red-100 shrink-0">Hapus</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function fetchWishesFromSheets() {
+      const gasUrl = eventConfig.gasUrl || DEFAULT_GAS_URL;
+      if (!gasUrl || gasUrl.includes("PASTE_URL")) {
+        renderWishes();
+        return;
+      }
+
+      try {
+        const response = await fetch(gasUrl);
+        const result = await response.json();
+        if (result.status === "success" && Array.isArray(result.data)) {
+          wishesData = result.data.length > 0 ? result.data : defaultWishes;
+          persistAllInvitationState();
+        }
+      } catch (err) {
+        console.warn("Gagal memuat dari Google Sheets, menampilkan data lokal.", err);
+      }
+      renderWishes();
+    }
+
+    async function submitRsvp(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('rsvp-submit-btn');
+      const feedbackEl = document.getElementById('rsvp-feedback');
+
+      const payload = {
+        name: document.getElementById('rsvp-name').value.trim(),
+        status: document.getElementById('rsvp-status').value,
+        guests: document.getElementById('rsvp-guests').value,
+        message: document.getElementById('rsvp-message').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim...</span>';
+
+      wishesData.unshift(payload);
+      persistAllInvitationState();
+      renderWishes();
+
+      const gasUrl = eventConfig.gasUrl || DEFAULT_GAS_URL;
+      if (gasUrl && !gasUrl.includes("PASTE_URL")) {
+        try {
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          feedbackEl.textContent = "Alhamdulillah, konfirmasi & doa Anda telah tersimpan.";
+        } catch (err) {
+          feedbackEl.textContent = "Tersimpan secara lokal (periksa koneksi internet untuk sinkronisasi).";
+        }
+      } else {
+        feedbackEl.textContent = "Alhamdulillah, ucapan & konfirmasi kehadiran Anda berhasil dikirim.";
+      }
+
+      feedbackEl.classList.remove('hidden');
+      document.getElementById('rsvp-message').value = '';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>Kirim Ucapan &amp; Konfirmasi</span>';
+      setTimeout(() => feedbackEl.classList.add('hidden'), 5000);
+    }
+
+    // =========================================================================
+    // 7. GENERATOR LINK SHARE KHUSUS ADMIN & INISIALISASI AWAL
+    // =========================================================================
+    function openShareModal() {
+      if (!isAdmin) return;
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateSharePreview();
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateSharePreview() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const guestName = document.getElementById('share-guest-input').value.trim();
+      const finalUrl = guestName ? `${baseUrl}?to=${encodeURIComponent(guestName)}` : baseUrl;
+      document.getElementById('share-link-output').value = finalUrl;
+    }
+
+    function copyShareLink() {
+      const linkInput = document.getElementById('share-link-output');
+      linkInput.select();
+      navigator.clipboard.writeText(linkInput.value);
+      const btnText = document.getElementById('copy-btn-text');
+      btnText.textContent = 'Tersalin!';
+      setTimeout(() => { btnText.textContent = 'Salin Link'; }, 2000);
+    }
+
+    function shareToWhatsApp() {
+      const guestName = document.getElementById('share-guest-input').value.trim() || 'Bapak/Ibu/Saudara/i';
+      const link = document.getElementById('share-link-output').value;
+      const text = `Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Kepada Yth. *${guestName}*,
+
+Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara *${eventConfig.coverTitle} ${eventConfig.orgName}*.
+
+Informasi lengkap & konfirmasi kehadiran dapat diakses melalui tautan berikut:
+${link}
+
+Jazakumullahu Khairan Katsiran.`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    renderAllInvitationViews();
+    renderWisudawanCards();
+    fetchWishesFromSheets();
+    applyRolePermissions();
+    hydratePersistedMedia();
+
+    if (adminParam === '1' && !isAdmin) {
+      openAdminLogin();
+    }
+  </script>
+</body>
+</html>
